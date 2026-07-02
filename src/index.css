@@ -1,111 +1,150 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO DARK / NEÓN PREMIUM
+   ========================================================================== */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --glow-primary: 0 0 25px rgba(59, 130, 246, 0.45);
+  --gradient-dark-bg: linear-gradient(135deg, #090d16 0%, #02040a 100%);
+  --surface-dark-card: #0d1527;
+  --surface-input: #151f32;
+  --text-bright: #f8fafc;
+  --text-cyan: #38bdf8;
+  --text-muted: #64748b;
+  --border-neon: rgba(56, 189, 248, 0.15);
+  --border-focus: #38bdf8;
+  
+  --radius-premium: 16px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* ==========================================================================
+   2. REESTRUCTURACIÓN GLOBAL A MODO OSCURO
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  background: var(--gradient-dark-bg);
+  color: var(--text-bright);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* ==========================================================================
+   3. CONTENEDORES CYBER-GLASS
+   ========================================================================== */
+.login-container, .glass-form {
+  background: var(--surface-dark-card);
+  border-radius: var(--radius-premium);
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), var(--glow-primary);
+  border: 1px solid var(--border-neon);
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.login-container h2, .glass-form h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-bright);
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 28px;
+}
+
+/* Tarjeta de Métricas Premium */
+.metric-card {
+  background: var(--surface-dark-card);
+  border-radius: var(--radius-premium);
+  padding: 30px;
+  border: 1px solid var(--border-neon);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.metric-val {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(45deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/* Elementos de Formulario Oscuros */
+.form-group label {
+  color: var(--text-cyan);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.form-control {
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-neon);
+  color: var(--text-bright);
+  padding: 14px 18px;
+  font-size: 1rem;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.form-control:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+  background-color: #1a263d;
+}
+
+/* ==========================================================================
+   4. TABLA INTERACTIVA MODO OSCURO
+   ========================================================================== */
+.table-container {
+  background: var(--surface-dark-card);
+  border-radius: var(--radius-premium);
+  border: 1px solid var(--border-neon);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.data-table th {
+  background-color: #0b111e;
+  color: var(--text-cyan);
+  padding: 18px 24px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.data-table td {
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
+}
+
+.data-table tbody tr:hover td {
+  background-color: #131d33 !important;
+  color: var(--text-bright);
+}
+
+.data-table tbody tr {
+  transition: var(--transition-smooth);
+}
+
+/* Ajustes complementarios para botones opacos */
+.btn-link-dark {
+  background: #151f32;
+  color: #94a3b8;
+  border: 1px solid var(--border-neon);
+}
+.btn-link-dark:hover {
+  background: #1f2d4a;
+  color: #fff;
 }
