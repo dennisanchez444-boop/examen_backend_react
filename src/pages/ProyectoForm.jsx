@@ -17,12 +17,6 @@ export default function ProyectoForm({ onProyectoCreado }) {
             body: JSON.stringify({ nombre, descripcion })
         });
 
-        // 2.2) Captura explícita de violación de seguridad HTTP 403 Forbidden
-        if (response.status === 403) {
-            alert("⚠️ ALERTA DE SEGURIDAD: No posee autorizaciones ni rol de ADMINISTRADOR para registrar proyectos.");
-            return;
-        }
-
         if (response.ok) {
             alert("Proyecto registrado exitosamente.");
             onProyectoCreado();
